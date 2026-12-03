@@ -40,6 +40,23 @@ func ReadGrid(path string) [][]rune {
 	return grid
 }
 
+func ReadGridMap(path string, char rune) ([]Position, map[Position]rune) {
+	lines := ReadLines(path)
+	gridmap := make(map[Position]rune, len(lines))
+	slice := make([]Position, 0)
+	for y, l := range lines {
+		for x, c := range l {
+			if c != char {
+				continue
+			}
+			pos := Position{X: y, Y: x}
+			gridmap[pos] = char
+			slice = append(slice, pos)
+		}
+	}
+	return slice, gridmap
+}
+
 func ReadParagraphs(path string) []string {
 	return strings.Split(ReadInput(path), "\n\n")
 }
